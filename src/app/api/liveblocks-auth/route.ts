@@ -10,7 +10,7 @@ const liveblocks = new Liveblocks({
 });
 
 export async function POST(req: Request) {
-  const { sessionClaims } = await auth();
+  const { sessionClaims, orgId } = await auth();
   if (!sessionClaims) {
     return new Response("Unauthorized", { status: 401 });
   }
@@ -24,15 +24,20 @@ export async function POST(req: Request) {
   const document = await convex.query(api.documents.getById, { id: room });
 
   if (!document) {
-    return new Response("Unauthorized", { status: 401 });
+    return new Response("Document not found", { status: 404 });
   }
 
   const isOwner = document.ownerId === user.id;
-  const isOrganizationMember = 
-    !!(document.organizationId && document.organizationId === sessionClaims.org_id);
+  const isOrganizationMember = !!(
+    document.organizationId && document.organizationId === orgId
+  );
 
   if (!isOwner && !isOrganizationMember) {
-    return new Response("Unauthorized", { status: 401 });
+    console.log("Access denied", {
+      documentOrg: document.organizationId,
+      activeOrg: orgId,
+    });
+    return new Response("Unauthorized", { status: 403 });
   }
 
   const name = user.fullName ?? user.primaryEmailAddress?.emailAddress ?? "Anonymous";
@@ -51,4 +56,4 @@ export async function POST(req: Request) {
   const { body, status } = await session.authorize();
 
   return new Response(body, { status });
-};
+}
