@@ -77,6 +77,7 @@ export const DocumentInput = ({ title, id }: DocumentInputProps) => {
         <span 
           onClick={() => {
             setIsEditing(true);
+            setValue(title);
             setTimeout(() => {
               inputRef.current?.focus();
             }, 0);
