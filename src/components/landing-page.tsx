@@ -185,7 +185,7 @@ export function LandingPage() {
             </h2>
 
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-600">
-              Whether you're preparing a project, documenting ideas,
+              Whether you are preparing a project, documenting ideas,
               organising meeting notes, or working on something with your team,
               livePrep gives you a shared space to keep everything moving
               forward.
