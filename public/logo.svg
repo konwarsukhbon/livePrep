@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Live Document Editor</title>
+  <desc id="desc">A modern teal and violet document editor mark with a live collaboration cursor.</desc>
+  <defs>
+    <linearGradient id="bg" x1="70" y1="55" x2="440" y2="465" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8AF3DE"/>
+      <stop offset="1" stop-color="#20CFAF"/>
+    </linearGradient>
+    <linearGradient id="page" x1="145" y1="105" x2="375" y2="407" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EAFBFA"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="292" y1="166" x2="414" y2="350" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7B3FF2"/>
+      <stop offset="1" stop-color="#4C20B8"/>
+    </linearGradient>
+    <filter id="shadow" x="50" y="45" width="420" height="430" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+  </defs>
+
+  <!-- Soft floating shadow -->
+  <ellipse cx="258" cy="429" rx="164" ry="20" fill="#126F70" opacity=".16" filter="url(#shadow)"/>
+
+  <!-- App window -->
+  <rect x="61" y="48" width="390" height="405" rx="43" fill="url(#bg)"/>
+  <rect x="61" y="48" width="390" height="405" rx="43" stroke="#6BEBD5" stroke-width="7"/>
+  <rect x="76" y="63" width="360" height="375" rx="31" fill="#F4FFFD"/>
+
+  <!-- Window chrome -->
+  <path d="M76 94a31 31 0 0 1 31-31h298a31 31 0 0 1 31 31v25H76V94Z" fill="#DDFBF5"/>
+  <circle cx="101" cy="88" r="6" fill="#8C5CF6"/>
+  <circle cx="121" cy="88" r="6" fill="#35D6B6"/>
+  <circle cx="141" cy="88" r="6" fill="#5B9CF6"/>
+  <path d="M76 119h360" stroke="#B9F0E6" stroke-width="2"/>
+
+  <!-- Main document -->
+  <rect x="124" y="139" width="245" height="255" rx="17" fill="#0B8F83" opacity=".12"/>
+  <rect x="116" y="130" width="245" height="255" rx="17" fill="url(#page)" stroke="#B7EDE3" stroke-width="3"/>
+  <path d="M151 178h131M151 202h175M151 226h151" stroke="#B9DCD8" stroke-width="10" stroke-linecap="round"/>
+  <path d="M151 269h173M151 293h154M151 317h113" stroke="#C8E8E3" stroke-width="10" stroke-linecap="round"/>
+  <rect x="150" y="343" width="78" height="9" rx="4.5" fill="#25CBAA"/>
+
+  <!-- Live editing highlight -->
+  <rect x="140" y="249" width="194" height="35" rx="9" fill="#7AE9D4" opacity=".24"/>
+  <path d="M145 248v37" stroke="#25CBAA" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Collaborative violet panel / second page -->
+  <path d="M317 151h43v222h-43a17 17 0 0 1-17-17V168a17 17 0 0 1 17-17Z" fill="#E8DFFF"/>
+  <path d="M326 190h16M326 211h16M326 232h16" stroke="#A58AE7" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Live collaborator cursor -->
+  <path d="M280 250 395 326l-48 5-19 40-48-121Z" fill="url(#violet)" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round"/>
+  <path d="m327 331 19 9" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Presence pulse -->
+  <circle cx="383" cy="151" r="25" fill="#FFFFFF"/>
+  <circle cx="383" cy="151" r="19" fill="#6E42D8"/>
+  <circle cx="383" cy="151" r="7" fill="#8CF4DE"/>
+  <circle cx="383" cy="151" r="29" stroke="#8B62EA" stroke-width="3" opacity=".28"/>
+
+  <!-- Small live indicator -->
+  <rect x="91" y="405" width="119" height="25" rx="12.5" fill="#153D54"/>
+  <circle cx="108" cy="417.5" r="5" fill="#52E2BD"/>
+  <path d="M122 417h69" stroke="#D9FFF6" stroke-width="5" stroke-linecap="round"/>
+</svg>
