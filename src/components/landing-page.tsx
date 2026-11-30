@@ -1,3 +1,4 @@
+
 "use client";
 
 import { SignInButton, SignUpButton } from "@clerk/nextjs";
@@ -18,17 +19,17 @@ const features = [
   {
     icon: Users,
     title: "Write together",
-    text: "Edit the same document with your team in real time.",
+    text: "Collaborate on the same document with your teammates in real time. See changes as they happen and keep everyone working from a shared version.",
   },
   {
     icon: FolderOpen,
     title: "Stay organised",
-    text: "Keep your documents in one place and find them quickly.",
+    text: "Keep your documents organised in one workspace. Create, access, and manage your work without searching through scattered files.",
   },
   {
     icon: MessageSquare,
     title: "Work as a team",
-    text: "Collaborate on documents inside your organisation.",
+    text: "Bring your organisation into one collaborative workspace. Share documents and make teamwork more connected and productive.",
   },
 ];
 
@@ -130,6 +131,10 @@ export function LandingPage() {
             </div>
           </div>
 
+          <span className="mb-5 rounded-full border border-blue-200 bg-white/80 px-4 py-2 text-xs font-semibold tracking-wide text-blue-700 shadow-sm">
+            A SHARED WORKSPACE FOR BETTER IDEAS
+          </span>
+
           <span className="mb-8 flex h-20 w-20 rotate-3 items-center justify-center rounded-3xl bg-white shadow-xl shadow-slate-900/10">
             <FileText className="h-10 w-10 text-blue-600" />
           </span>
@@ -139,8 +144,11 @@ export function LandingPage() {
             <span className="block text-slate-400">in real time</span>
           </h1>
 
-          <p className="mt-6 max-w-md text-lg text-slate-600">
-            Create documents and work on them with your team, all from your browser.
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600">
+            Ideas are better when they are shared. livePrep is a collaborative
+            document workspace that brings writing, editing, and teamwork
+            together in one place. Create documents, collaborate with your team,
+            and watch your ideas take shape — all from your browser.
           </p>
 
           <SignUpButton mode="modal">
@@ -148,6 +156,11 @@ export function LandingPage() {
               Start writing
             </button>
           </SignUpButton>
+
+          <p className="mt-4 text-sm text-slate-500">
+            Create your workspace and bring your ideas to life.
+            No complicated setup required.
+          </p>
         </section>
 
         <section id="features" className="mx-auto grid w-full max-w-5xl gap-4 py-16 sm:grid-cols-3">
@@ -159,6 +172,59 @@ export function LandingPage() {
             </div>
           ))}
         </section>
+
+        {/* Additional platform context */}
+        <section className="mx-auto w-full max-w-5xl pb-16">
+          <div className="rounded-3xl border border-slate-200 bg-slate-50 px-6 py-12 text-center sm:px-12">
+            <span className="text-xs font-semibold tracking-widest text-blue-600">
+              ONE WORKSPACE. SHARED PROGRESS.
+            </span>
+
+            <h2 className="mx-auto mt-4 max-w-2xl text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+              Less switching. More creating.
+            </h2>
+
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-600">
+              Whether you're preparing a project, documenting ideas,
+              organising meeting notes, or working on something with your team,
+              livePrep gives you a shared space to keep everything moving
+              forward.
+            </p>
+
+            <div className="mt-8 grid gap-6 text-left sm:grid-cols-3">
+              <div>
+                <FileText className="h-6 w-6 text-blue-600" />
+                <h3 className="mt-3 font-semibold">For your ideas</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  Turn thoughts, notes, and plans into organised documents.
+                </p>
+              </div>
+
+              <div>
+                <Users className="h-6 w-6 text-blue-600" />
+                <h3 className="mt-3 font-semibold">For your team</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  Bring people together to contribute to shared work.
+                </p>
+              </div>
+
+              <div>
+                <FolderOpen className="h-6 w-6 text-blue-600" />
+                <h3 className="mt-3 font-semibold">For your workflow</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  Keep your collaborative documents accessible in one place.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer className="border-t border-slate-100 px-4 py-7 text-center">
+          <p className="text-sm text-slate-500">
+            © {new Date().getFullYear()} livePrep. Built for ideas that move
+            forward together.
+          </p>
+        </footer>
       </main>
     </div>
   );
